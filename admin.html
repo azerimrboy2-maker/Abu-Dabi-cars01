@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10100f">
+    <meta name="robots" content="noindex, nofollow">
+    <title data-i18n="document-title">Admin | Abu Dhabi Cars №1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/admin.css">
+    <script src="/admin-i18n.js" defer></script>
+    <script src="/admin.js" defer></script>
+  </head>
+  <body>
+    <section class="login-view" id="login-view">
+      <a class="admin-brand login-brand" href="/" aria-label="Abu Dhabi Cars №1">
+        <span class="brand-mark">AD<span>1</span></span>
+        <span class="brand-name">ABU DHABI CARS <b>№1</b><small data-i18n="brand-subtitle">DEALERSHIP MANAGEMENT</small></span>
+      </a>
+      <label class="language-control login-language">
+        <span class="sr-only" data-i18n="language">Language</span>
+        <select class="admin-language-select" aria-label="Language" data-i18n-aria-label="language">
+          <option value="az">AZ</option><option value="tr">TR</option><option value="ru">RU</option><option value="en">EN</option>
+        </select>
+      </label>
+      <main class="login-card">
+        <p class="eyebrow"><span></span><span data-i18n="private-access">PRIVATE ADMIN ACCESS</span></p>
+        <h1 data-i18n="login-title">Welcome back</h1>
+        <p class="login-intro" data-i18n="login-intro">Sign in to manage your dealership.</p>
+        <form id="login-form">
+          <label for="login-username" data-i18n="username">Username</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" required maxlength="64">
+          <label for="login-password" data-i18n="password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+          <p class="form-message" id="login-message" role="alert" hidden></p>
+          <button class="gold-button login-submit" type="submit"><span data-i18n="sign-in">Sign in</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <a class="back-link" href="/" data-i18n="back-to-showroom">← Back to the showroom</a>
+      </main>
+      <p class="login-footer">ABU DHABI · UNITED ARAB EMIRATES</p>
+    </section>
+
+    <div class="admin-shell" id="admin-shell" hidden>
+      <aside class="sidebar">
+        <a class="admin-brand" href="/" aria-label="Abu Dhabi Cars №1">
+          <span class="brand-mark">AD<span>1</span></span>
+          <span class="brand-name">ABU DHABI CARS <b>№1</b><small data-i18n="brand-subtitle">DEALERSHIP MANAGEMENT</small></span>
+        </a>
+        <p class="sidebar-caption" data-i18n="workspace">WORKSPACE</p>
+        <nav class="side-nav" aria-label="Admin navigation" data-i18n-aria-label="admin-navigation">
+          <button class="side-link active" type="button" data-view="dashboard"><span aria-hidden="true">◫</span><span data-i18n="nav-dashboard">Dashboard</span></button>
+          <button class="side-link" type="button" data-view="inventory"><span aria-hidden="true">▦</span><span data-i18n="nav-inventory">Cars</span></button>
+          <button class="side-link" type="button" data-view="inquiries"><span aria-hidden="true">✉</span><span data-i18n="nav-inquiries">Customer inquiries</span></button>
+          <button class="side-link" type="button" data-view="contacts"><span aria-hidden="true">◇</span><span data-i18n="nav-contacts">Contact settings</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <a class="side-link showroom-link" href="/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span><span data-i18n="open-showroom">Open showroom</span></a>
+          <div class="session-label"><i></i><span data-i18n="secure-session">Secure admin session</span></div>
+          <button class="side-logout" type="button" id="logout-button"><span aria-hidden="true">↪</span><span data-i18n="sign-out">Sign out</span></button>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <header class="topbar">
+          <p class="breadcrumb"><span data-i18n="workspace">WORKSPACE</span><b>/</b><strong id="current-section" data-i18n="nav-dashboard">Dashboard</strong></p>
+          <div class="topbar-actions">
+            <label class="language-control">
+              <span class="sr-only" data-i18n="language">Language</span>
+              <select class="admin-language-select" aria-label="Language" data-i18n-aria-label="language">
+                <option value="az">AZ</option><option value="tr">TR</option><option value="ru">RU</option><option value="en">EN</option>
+              </select>
+            </label>
+            <button class="mobile-logout" type="button" id="mobile-logout-button" data-i18n="sign-out">Sign out</button>
+          </div>
+        </header>
+
+        <section class="admin-view" id="view-dashboard" aria-labelledby="dashboard-title">
+          <div class="page-heading">
+            <div><p class="eyebrow"><span></span><span data-i18n="overview-label">DEALERSHIP OVERVIEW</span></p><h1 id="dashboard-title" data-i18n="dashboard-title">Dashboard</h1><p class="page-subtitle" data-i18n="dashboard-intro">Your inventory at a glance.</p></div>
+            <button class="gold-button" type="button" data-open-editor><span aria-hidden="true">＋</span><span data-i18n="add-car">Add car</span></button>
+          </div>
+          <div class="stats-grid" aria-live="polite">
+            <article class="stat-card"><span class="stat-icon">▦</span><p data-i18n="total-cars">TOTAL CARS</p><strong id="total-count">—</strong><small data-i18n="total-note">All saved listings</small></article>
+            <article class="stat-card"><span class="stat-icon gold">◉</span><p data-i18n="available-cars">AVAILABLE</p><strong id="available-count">—</strong><small data-i18n="available-note">Visible to customers</small></article>
+            <article class="stat-card"><span class="stat-icon red">↗</span><p data-i18n="sold-cars">SOLD</p><strong id="sold-count">—</strong><small data-i18n="sold-note">Marked as sold</small></article>
+          </div>
+          <section class="panel recent-panel" aria-labelledby="recent-title">
+            <div class="panel-heading"><div><p class="eyebrow"><span></span><span data-i18n="recent-label">LATEST UPDATES</span></p><h2 id="recent-title" data-i18n="recently-added">Recently added</h2></div><button class="text-button" type="button" data-go-view="inventory"><span data-i18n="view-all">View all</span><span aria-hidden="true">→</span></button></div>
+            <div class="recent-list" id="recent-list"></div>
+            <p class="empty-note" id="recent-empty" hidden data-i18n="no-cars-yet">No cars have been added yet.</p>
+          </section>
+        </section>
+
+        <section class="admin-view" id="view-inventory" aria-labelledby="inventory-title" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow"><span></span><span data-i18n="nav-inventory">CARS</span></p><h1 id="inventory-title" data-i18n="inventory-title">Car management</h1><p class="page-subtitle" data-i18n="inventory-intro">Manage listings, photos and availability.</p></div>
+            <button class="gold-button" type="button" data-open-editor><span aria-hidden="true">＋</span><span data-i18n="add-car">Add car</span></button>
+          </div>
+          <section class="panel">
+            <div class="inventory-toolbar">
+              <label class="search-box"><span class="sr-only" data-i18n="search-cars">Search cars</span><span aria-hidden="true">⌕</span><input id="admin-search" type="search" placeholder="Search brand, model or year" data-i18n-placeholder="search-placeholder" autocomplete="off"></label>
+              <label class="filter-box"><span class="sr-only" data-i18n="filter-status">Filter by status</span><select id="status-filter"><option value="" data-i18n="filter-all">All statuses</option><option value="available" data-i18n="status-available">Available</option><option value="sold" data-i18n="status-sold">Sold</option><option value="hidden" data-i18n="status-hidden">Hidden</option></select></label>
+            </div>
+            <p class="notice" id="dashboard-message" role="status" hidden></p>
+            <div class="car-grid" id="admin-car-grid" aria-live="polite"></div>
+            <p class="empty-note" id="inventory-empty" hidden data-i18n="no-cars-match">No cars match your search.</p>
+          </section>
+        </section>
+
+        <section class="admin-view" id="view-contacts" aria-labelledby="contacts-title" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow"><span></span><span data-i18n="settings-label">PUBLIC WEBSITE</span></p><h1 id="contacts-title" data-i18n="contact-settings-title">Contact settings</h1><p class="page-subtitle" data-i18n="contact-settings-intro">These details appear in the showroom contact section.</p></div>
+          </div>
+          <section class="panel settings-panel">
+            <form id="contact-form">
+              <div class="settings-grid">
+                <label><span data-i18n="phone-one">Phone number 1</span><input name="phone1" type="tel" maxlength="40" autocomplete="tel" placeholder="+971 50 000 0000"></label>
+                <label><span data-i18n="phone-two">Phone number 2</span><input name="phone2" type="tel" maxlength="40" autocomplete="tel" placeholder="+971 50 000 0000"></label>
+                <label><span data-i18n="whatsapp-number">WhatsApp number</span><input name="whatsapp" type="tel" maxlength="40" placeholder="+971 50 000 0000"></label>
+                <label><span data-i18n="gmail">Gmail</span><input name="gmail" type="email" maxlength="254" autocomplete="email" placeholder="name@gmail.com"></label>
+                <label><span data-i18n="instagram-url">Instagram URL</span><input name="instagramUrl" type="url" maxlength="2048" placeholder="https://instagram.com/"></label>
+                <label><span data-i18n="facebook-url">Facebook URL</span><input name="facebookUrl" type="url" maxlength="2048" placeholder="https://facebook.com/"></label>
+                <label class="wide-field"><span data-i18n="salon-address">Salon address</span><input name="address" maxlength="500"></label>
+                <label><span data-i18n="working-hours">Working hours</span><input name="workingHours" maxlength="200"></label>
+                <label><span data-i18n="map-url">Google Maps URL</span><input name="mapUrl" type="url" maxlength="2048" placeholder="https://maps.google.com/"></label>
+              </div>
+              <fieldset class="finance-settings">
+                <legend data-i18n="financing-settings">Financing calculator settings</legend>
+                <p data-i18n="finance-settings-help">Leave all fields empty to hide estimated financing until configured.</p>
+                <div class="settings-grid">
+                  <label><span data-i18n="annual-interest">Annual interest rate (%)</span><input name="financeAnnualRate" type="number" min="0" max="100" step="0.01"></label>
+                  <label><span data-i18n="maximum-term">Maximum term (months)</span><input name="financeMaxTermMonths" type="number" min="1" max="360" step="1"></label>
+                  <label><span data-i18n="minimum-down-payment">Minimum down payment (%)</span><input name="financeMinDownPaymentPercent" type="number" min="0" max="100" step="0.1"></label>
+                </div>
+              </fieldset>
+              <p class="form-message" id="contact-message" role="status" hidden></p>
+              <div class="settings-actions"><p data-i18n="contact-empty-help">Leave a field empty if you do not want it shown publicly.</p><button class="gold-button" id="save-contact-button" type="submit"><span data-i18n="save-settings">Save settings</span><span aria-hidden="true">↗</span></button></div>
+            </form>
+          </section>
+        </section>
+
+        <section class="admin-view" id="view-inquiries" aria-labelledby="inquiries-title" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow"><span></span><span data-i18n="nav-inquiries">CUSTOMER INQUIRIES</span></p><h1 id="inquiries-title" data-i18n="inquiries-title">Customer inquiries</h1><p class="page-subtitle" data-i18n="inquiries-intro">Review and manage messages from potential customers.</p></div>
+          </div>
+          <section class="panel">
+            <p class="notice" id="inquiry-message" role="status" hidden></p>
+            <div class="inquiry-list" id="admin-inquiries" aria-live="polite"></div>
+            <p class="empty-note" id="inquiries-empty" hidden data-i18n="no-inquiries">There are no customer inquiries yet.</p>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="car-editor" id="car-editor" aria-labelledby="editor-title">
+      <form class="editor-form" id="car-form">
+        <header class="editor-header">
+          <div><p class="eyebrow"><span></span><span data-i18n="vehicle-details">VEHICLE DETAILS</span></p><h2 id="editor-title" data-i18n="add-car-title">Add a car</h2></div>
+          <button class="editor-close" id="editor-close" type="button" aria-label="Close editor" data-i18n-aria-label="close-editor">×</button>
+        </header>
+        <p class="form-message" id="editor-message" role="alert" hidden></p>
+        <div class="field-grid">
+          <label><span data-i18n="brand">Brand</span><input name="make" required maxlength="80"></label>
+          <label><span data-i18n="model">Model</span><input name="model" required maxlength="100"></label>
+          <label><span data-i18n="year">Year</span><input name="year" type="number" min="1886" step="1" required></label>
+          <label class="price-field"><span data-i18n="price-usd">Price (USD)</span><input name="price" type="number" min="0" max="272294077.6038" step="0.0001" required><small id="price-equivalent" class="price-equivalent"></small></label>
+          <label><span data-i18n="mileage">Mileage (km)</span><input name="mileage" type="number" min="0" max="10000000" step="1" required></label>
+          <label><span data-i18n="horsepower">Horsepower</span><input name="horsepower" type="number" min="1" max="3000" step="1"></label>
+          <label><span data-i18n="acceleration">0-100 km/h (seconds)</span><input name="acceleration" type="number" min="0" max="120" step="0.1"></label>
+          <label><span data-i18n="city-consumption">City fuel (L/100 km)</span><input name="cityConsumption" type="number" min="0" max="100" step="0.1"></label>
+          <label><span data-i18n="highway-consumption">Highway fuel (L/100 km)</span><input name="highwayConsumption" type="number" min="0" max="100" step="0.1"></label>
+          <label><span data-i18n="engine">Engine</span><input name="engine" maxlength="100"></label>
+          <label><span data-i18n="body-type">Body type</span><select name="body" required><option value="" data-i18n="select-body">Select body type</option><option value="SUV" data-i18n="body-suv">SUV</option><option value="Coupe" data-i18n="body-coupe">Coupe</option><option value="Sedan" data-i18n="body-sedan">Sedan</option><option value="Convertible" data-i18n="body-convertible">Convertible</option><option value="Hatchback" data-i18n="body-hatchback">Hatchback</option><option value="Pickup" data-i18n="body-pickup">Pickup</option><option value="Wagon" data-i18n="body-wagon">Wagon</option><option value="Van" data-i18n="body-van">Van</option><option value="Other" data-i18n="body-other">Other</option></select></label>
+          <label><span data-i18n="fuel-type">Fuel type</span><input name="fuel" required maxlength="40"></label>
+          <label><span data-i18n="transmission">Transmission</span><input name="transmission" required maxlength="60"></label>
+          <label><span data-i18n="color">Color</span><input name="color" maxlength="60"></label>
+          <label><span data-i18n="listing-label">Listing label</span><input name="label" maxlength="40"></label>
+          <label><span data-i18n="status-label">Listing status</span><select name="status" required><option value="available" data-i18n="status-available">Available</option><option value="sold" data-i18n="status-sold">Sold</option><option value="hidden" data-i18n="status-hidden">Hidden</option></select></label>
+        </div>
+        <label class="description-field"><span data-i18n="description">Description</span><textarea name="description" rows="4" maxlength="5000"></textarea></label>
+        <label class="description-field"><span data-i18n="video-url">Vehicle video URL (YouTube or direct HTTPS video)</span><input name="videoUrl" type="url" maxlength="2048" placeholder="https://"></label>
+        <label class="featured-option"><input name="featured" type="checkbox"><span data-i18n="featured-setting">Show in featured collection</span></label>
+        <fieldset class="photo-fieldset">
+          <legend><span data-i18n="car-photos">Car photos</span><small data-i18n="photo-limits">Up to 50 · JPEG, PNG or WebP · 8 MB each</small></legend>
+          <label class="photo-picker"><input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple><span class="upload-mark">↑</span><strong data-i18n="choose-photos">Choose photos</strong><small data-i18n="photo-help">Add multiple clear photos for the listing.</small></label>
+          <div class="photo-list" id="photo-list"></div>
+        </fieldset>
+        <footer class="editor-footer"><button class="cancel-button" id="cancel-editor" type="button" data-i18n="cancel">Cancel</button><button class="gold-button" id="save-car-button" type="submit"><span data-i18n="save-car">Save car</span><span aria-hidden="true">↗</span></button></footer>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
